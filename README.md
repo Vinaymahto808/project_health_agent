@@ -16,30 +16,21 @@ architecture guide.
 
 High-level flow:
 
-    User uploads CSV/XLSX
-          |
-          v
-    Streamlit UI (frontend/app.py :8501)
-          |
-          v  HTTP POST
-    FastAPI Backend (backend/server.py :8000)
-          |
-          v
-    src/csv_parser.py -- parse + normalize
-          |
-          v
-    src/rag_pipeline.py -- index into ChromaDB (RAG)
-          |
-          v
-    src/weekly_rag_agent.py -- 5-dim scoring engine + RAG cross-ref
-          |
-          v
-     JSON results --> src/xlsx_writer.py (Excel)
-                   --> src/ppt_generator.py (PPT)
-                   --> src/chart_generator.py (Charts)
-                   --> src/report_generator.py (Enhanced weekly JSON + email body)
-                   --> src/monthly_synthesis.py (Multi-week aggregation)
-                   --> src/delivery.py (Email/Slack)
+```mermaid
+flowchart TD
+    A[User uploads CSV/XLSX] --> B[Streamlit UI<br>frontend/app.py :8501]
+    B -->|HTTP POST| C[FastAPI Backend<br>backend/server.py :8000]
+    C --> D[src/csv_parser.py<br>parse + normalize]
+    D --> E[src/rag_pipeline.py<br>index into ChromaDB]
+    E --> F[src/weekly_rag_agent.py<br>5-dim scoring + RAG cross-ref]
+    F --> G[JSON results]
+    G --> H1[src/xlsx_writer.py<br>Excel]
+    G --> H2[src/ppt_generator.py<br>PPT]
+    G --> H3[src/chart_generator.py<br>Charts]
+    G --> H4[src/report_generator.py<br>Weekly JSON + email body]
+    G --> H5[src/monthly_synthesis.py<br>Multi-week aggregation]
+    G --> H6[src/delivery.py<br>Email / Slack]
+```
 
 
 Tech Stack

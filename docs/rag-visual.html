@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG Methodology -- Visual Reference</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; padding: 40px 20px; display: flex; flex-direction: column; align-items: center; }
+  .page { max-width: 1100px; width: 100%; background: white; border-radius: 24px; box-shadow: 0 4px 24px rgba(0,0,0,0.06); padding: 48px 56px; }
+  .page-title { text-align: center; margin-bottom: 40px; }
+  .page-title h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; color: #0f172a; }
+  .page-title p { font-size: 14px; color: #64748b; margin-top: 6px; }
+  .pipeline { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 48px; flex-wrap: wrap; }
+  .pipe-step { display: flex; flex-direction: column; align-items: center; min-width: 120px; }
+  .pipe-box { width: 120px; height: 80px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; color: white; letter-spacing: 0.3px; }
+  .pipe-box .icon { font-size: 22px; margin-bottom: 4px; }
+  .step-ingest .pipe-box { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .step-retrieve .pipe-box { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+  .step-generate .pipe-box { background: linear-gradient(135deg, #10b981, #059669); }
+  .pipe-arrow { font-size: 22px; color: #94a3b8; margin: 0 4px; padding-top: 30px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
+  .card { background: #f8fafc; border-radius: 16px; padding: 20px 24px; border: 1px solid #e2e8f0; }
+  .card-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #64748b; margin-bottom: 10px; }
+  .card ul { list-style: none; padding: 0; }
+  .card li { font-size: 13px; padding: 5px 0; border-bottom: 1px solid #e2e8f0; display: flex; align-items: baseline; gap: 8px; }
+  .card li:last-child { border-bottom: none; }
+  .card li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+  .card-blue li::before { background: #3b82f6; }
+  .card-purple li::before { background: #8b5cf6; }
+  .card-green li::before { background: #10b981; }
+  .card .tag { font-size: 10px; background: #e2e8f0; color: #475569; padding: 1px 8px; border-radius: 10px; margin-left: auto; flex-shrink: 0; }
+  .card .tag-blue { background: #dbeafe; color: #2563eb; }
+  .card .tag-purple { background: #ede9fe; color: #7c3aed; }
+  .card .tag-green { background: #d1fae5; color: #059669; }
+  .section-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 36px; }
+  .arch-row { display: flex; gap: 16px; margin-bottom: 12px; }
+  .arch-badge { font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 8px; white-space: nowrap; }
+  .badge-naive { background: #fef3c7; color: #d97706; }
+  .badge-advanced { background: #dbeafe; color: #2563eb; }
+  .badge-modular { background: #ede9fe; color: #7c3aed; }
+  .badge-failure { background: #fee2e2; color: #dc2626; }
+  .badge-metric { background: #d1fae5; color: #059669; }
+  .badge-design { background: #f1f5f9; color: #475569; }
+  .flow-list { font-size: 13px; line-height: 1.7; }
+  .metric-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-label { color: #475569; }
+  .metric-value { font-weight: 500; }
+  hr { border: none; border-top: 1px solid #e2e8f0; margin: 24px 0; }
+  .footer-note { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 8px; }
+  @media (max-width: 768px) { .grid-3 { grid-template-columns: 1fr; } .two-col { grid-template-columns: 1fr; } .page { padding: 24px 20px; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="page-title">
+  <h1>RAG Methodology</h1>
+  <p>Retrieval-Augmented Generation -- Visual Reference</p>
+</div>
+
+<!-- Pipeline visualization -->
+<div class="pipeline">
+  <div class="pipe-step step-ingest">
+    <div class="pipe-box">
+      <span class="icon">📦</span>
+      <span>Ingestion</span>
+    </div>
+  </div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step step-retrieve">
+    <div class="pipe-box">
+      <span class="icon">🔍</span>
+      <span>Retrieval</span>
+    </div>
+  </div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step step-generate">
+    <div class="pipe-box">
+      <span class="icon">✨</span>
+      <span>Generation</span>
+    </div>
+  </div>
+</div>
+
+<!-- Three-column detail -->
+<div class="grid-3">
+  <div class="card card-blue">
+    <div class="card-label">Ingestion</div>
+    <ul>
+      <li>Document chunking <span class="tag tag-blue">256-1024 tokens</span></li>
+      <li>Embedding model <span class="tag tag-blue">text-embedding-3</span></li>
+      <li>Vector store write <span class="tag tag-blue">AgentDB / Pinecone</span></li>
+      <li>Metadata indexing <span class="tag tag-blue">source, date, page</span></li>
+    </ul>
+  </div>
+  <div class="card card-purple">
+    <div class="card-label">Retrieval</div>
+    <ul>
+      <li>Query embedding</li>
+      <li>Similarity search <span class="tag tag-purple">cosine / dot</span></li>
+      <li>Top-K selection <span class="tag tag-purple">K = 3-15</span></li>
+      <li>Re-ranking <span class="tag tag-purple">cross-encoder</span></li>
+    </ul>
+  </div>
+  <div class="card card-green">
+    <div class="card-label">Generation</div>
+    <ul>
+      <li>Context prompt assembly</li>
+      <li>LLM inference <span class="tag tag-green">GPT-4o / Claude</span></li>
+      <li>Citation stitching</li>
+      <li>Grounding check</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Two-column: Architecture + Design -->
+<div class="two-col">
+  <div>
+    <div class="section-title">Architecture Patterns</div>
+    <div class="arch-row"><span class="arch-badge badge-naive">Naive RAG</span><span class="flow-list">Retrieve once, generate once. Simple, low latency, limited reasoning.</span></div>
+    <div class="arch-row"><span class="arch-badge badge-advanced">Advanced RAG</span><span class="flow-list">Query rewriting, HyDE, query decomposition, re-ranking, context compression.</span></div>
+    <div class="arch-row"><span class="arch-badge badge-modular">Modular RAG</span><span class="flow-list">Iterative retrieval, self-reflection loops, agentic routing, tool use.</span></div>
+  </div>
+  <div>
+    <div class="section-title">Key Design Decisions</div>
+    <div class="metric-row"><span class="metric-label">Chunk size</span><span class="metric-value">256-1024 tokens</span></div>
+    <div class="metric-row"><span class="metric-label">Embedding dimension</span><span class="metric-value">384-3072</span></div>
+    <div class="metric-row"><span class="metric-label">Top-K</span><span class="metric-value">3-15</span></div>
+    <div class="metric-row"><span class="metric-label">Similarity threshold</span><span class="metric-value">0.7-0.85</span></div>
+    <div class="metric-row"><span class="metric-label">Chunk overlap</span><span class="metric-value">10-20%</span></div>
+  </div>
+</div>
+
+<!-- Two-column: Evaluation + Failure Modes -->
+<div class="two-col">
+  <div>
+    <div class="section-title">Evaluation Metrics</div>
+    <div class="metric-row"><span class="metric-label">Hit Rate</span><span class="metric-value">retrieval coverage</span></div>
+    <div class="metric-row"><span class="metric-label">MRR</span><span class="metric-value">first relevant rank</span></div>
+    <div class="metric-row"><span class="metric-label">NDCG</span><span class="metric-value">ranking quality</span></div>
+    <div class="metric-row"><span class="metric-label">Faithfulness</span><span class="metric-value">factual alignment</span></div>
+    <div class="metric-row"><span class="metric-label">Answer Relevance</span><span class="metric-value">query utility</span></div>
+    <div class="metric-row"><span class="metric-label">Context Precision</span><span class="metric-value">noise ratio</span></div>
+    <div class="metric-row" style="border: none; padding-top: 4px;"><span class="tag tag-green" style="font-size: 11px;">RAGAS framework</span></div>
+  </div>
+  <div>
+    <div class="section-title">Failure Modes</div>
+    <div class="arch-row"><span class="arch-badge badge-failure">Low Precision</span><span class="flow-list">Irrelevant context drowns the LLM. Mitigate with re-ranking and threshold filtering.</span></div>
+    <div class="arch-row"><span class="arch-badge badge-failure">Low Recall</span><span class="flow-list">Missing critical evidence. Mitigate with query expansion and hybrid search.</span></div>
+    <div class="arch-row"><span class="arch-badge badge-failure">Lost in Middle</span><span class="flow-list">Relevant chunk outside attention window. Mitigate with sliding window and re-ordering.</span></div>
+    <div class="arch-row"><span class="arch-badge badge-failure">Empty Retrieval</span><span class="flow-list">No relevant docs found. Mitigate with fallback generation or query rewrite.</span></div>
+  </div>
+</div>
+
+<hr>
+
+<!-- Positioning -->
+<div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
+  <span style="background: #f1f5f9; padding: 8px 20px; border-radius: 20px; font-size: 13px; font-weight: 500; border: 1px solid #e2e8f0;">RAG = dynamic, verifiable knowledge</span>
+  <span style="background: #f1f5f9; padding: 8px 20px; border-radius: 20px; font-size: 13px; font-weight: 500; border: 1px solid #e2e8f0;">Fine-tuning = behavior and style</span>
+  <span style="background: #f1f5f9; padding: 8px 20px; border-radius: 20px; font-size: 13px; font-weight: 500; border: 1px solid #e2e8f0;">Prompt engineering = output structure</span>
+</div>
+<div class="footer-note">openrag.ai -- retrival augmented generation visual reference</div>
+
+</div>
+</body>
+</html>
