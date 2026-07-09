@@ -1,0 +1,6 @@
+project_name,planned_end_date,current_end_date,total_budget,budget_spent,pct_work_completed,completed_milestones,pending_milestones,active_blockers,stakeholder_score
+Zycus-Procure-1,2026-08-15,2026-08-20,500000,275000,55,"Requirements, Design, Implementation","Testing, Integration, Deployment","API integration delayed by vendor; awaiting ETA",4
+Zycus-Spend-1,2026-09-01,2026-09-15,750000,600000,60,"Requirements, Design, Implementation","Testing, Deployment, Go-Live","Critical: vendor API not ready; no ETA; team capacity shortage",2
+Zycus-Contract-1,2026-07-30,2026-07-30,300000,150000,50,"Requirements, Design, Implementation, Testing","Integration, Deployment",None,5
+Zycus-Supplier-1,2026-10-01,2026-10-20,450000,180000,35,"Requirements, Design","Implementation, Testing, Integration, Deployment","Stalled dependency on external data feed; blocker ETA next week",3
+Zycus-Analytics-1,2026-11-15,2026-12-01,600000,100000,15,"Requirements","Design, Implementation, Testing, Integration, Deployment","Data pipeline architecture not finalized; resources not allocated",1

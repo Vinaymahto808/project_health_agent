@@ -1,0 +1,8 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+data/weekly_outputs/
+data/charts/
+*.pptx
+.DS_Store
